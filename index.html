@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width: device-width, initial-scale=1.0">
+    <title>PROJECT</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffde57;
+            text-align: center;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .header {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 5px 30px;
+            background-color: white;
+            text-align: left;
+        }
+
+        .logo {
+            width: 5%;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        .header-image {
+            width: 30%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            margin: 1rem 2rem;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin: 20px 2rem;
+            margin-bottom: 0 !important;
+        }
+
+        .highlight {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            background: #007bff;
+            color: #fff;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        ol {
+            li {
+                margin-bottom: 0.7rem;
+            }
+        }
+
+        .instruction-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instruction-img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Style for hidden image */
+        .hidden-image {
+            display: none;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;margin-top: 0;">
+        <br>👉🏽<a href="https://github.com/WayToSucceed-Coding/classroom_attendance.git" target="_blank" class="">classroom_attendance</a>
+    </p>
+    <div class="container">
+
+        <h1>Smart Classroom Attendance Tracker</h1>
+        <p style="font-size: 1.5rem;text-align: left;">
+        Build an interactive Streamlit app where teachers upload student attendance CSV files and get actionable insights with filtering and search options.
+        </p>
+      
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 1: Download the CSV File</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>Download the file <b>classroom_attendance.csv</b> using the link provided.</li>
+            </ul>
+        </p>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 2: Create the Project Folder and File</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>Create a folder named <b>SmartAttendanceTracker</b>.</li>
+<li>Inside it, create a Python file named <b style="color: blue;"><u>app.py</u></b>.</li>
+<li>Keep the downloaded CSV file inside the same folder.</li>
+
+            </ul>
+        </p>
+        
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 3: Import Required Libraries</b>
+           <br> At the top of app.py, import:
+ <br><b>streamlit as st
+ <br>pandas as pd</b>
+        </p>
+
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 4: Add App Title and Divider</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+              <li>Add the title <b>"📊 Smart Classroom Attendance Tracker"</b> using the <b>title()</b> function of the Streamlit library.</li>
+<li>Add a horizontal divider below it using the <b>divider()</b> function of the Streamlit library.</li>
+            </ul>
+        </p>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Task 5: Create File Upload Section</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>Add a subheading <b>"📁 Upload Attendance Data"</b> using the <b>subheader()</b> function of the Streamlit library.</li>
+<li>Create a file uploader using the <b>file_uploader()</b> function of the Streamlit library with:
+ <br>label: <b>"Choose a CSV file"</b>
+ <br>type: <b>["csv"]</b></li>
+<li>Store the uploaded file in a variable named <b>uploaded_file</b>.</li>
+            </ul>
+        </p>
+       
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 6: Read the Uploaded CSV File</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+               <li>Use an if condition to check if <b>uploaded_file is not None</b>.</li>
+<li>Inside this block, read the CSV file using the <b>read_csv()</b> function of the Pandas library.</li>
+<li>Store the data in a DataFrame named <b>df</b>.</li>
+            </ul>
+        </p>
+        
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 7: Add Sidebar Filter Controls</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>Inside the same if block, add a sidebar title <b>"🎛️ Filter Controls"</b> using the <b>sidebar.title()</b> function of the Streamlit library.</li>
+<li>Create a dropdown filter using the <b>st.sidebar.selectbox()</b> function of the Streamlit library with the following options:
+ <br><b>"All Students"</b>
+ <br><b>"Attendance >= 90%"</b>
+ <br><b>"Attendance 75-89%"</b>
+ <br><b>"Attendance < 75%"</b></li>
+<li>Store the selected option in a variable named <b>filter_option</b>.</li>
+            </ul>
+
+        </p>
+        
+       
+<p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 8: Filter the Data Based on Selection</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>
+                    Create conditional logic to filter the DataFrame <b>df</b> and store the result in <b>filtered_df:</b>
+                    <ul>
+                        <li>If <b>filter_option == "All Students"</b> → set <b>filtered_df = df</b></li>
+<li>If <b>filter_option == "Attendance >= 90%"</b> → keep only rows where <b>Attendance >= 90</b></li>
+<li>If <b>filter_option == "Attendance 75-89%"</b> → keep only rows where <b>Attendance >= 75 and Attendance < 90</b></li>
+<li>If <b>filter_option == "Attendance < 75%"</b> → keep only rows where <b>Attendance < 75</b></li>
+                    </ul>
+                </li>
+            </ul>
+        </p>
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 9: Display Filtered Results</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+                <li>Add a subheading using the <b>subheader()</b> function of the Streamlit library.</li>
+<li>Use an f-string to display the selected filter in this format: <b>"📋 {filter_option}"</b></li>
+<li>Display the filtered DataFrame <b>filtered_df</b> using the <b>dataframe()</b> function of the Streamlit library.</li>
+<li>Display the total number of students shown using the <b>write()</b> function of the Streamlit library.</li>
+<li>Use <b>len(filtered_df)</b> and display it in this format:
+ <br><b>"Total Students Shown: X"</b></li>
+            </ul>
+        </p>
+
+
+        <p style="font-size: 1.5rem;text-align: left;">
+            <b style="color: blueviolet;">Step 10: Show Attendance Summary</b>
+            <ul style="font-size: 1.4rem;text-align: left;">
+               <li>Add a divider using the <b>divider()</b> function of the Streamlit library.</li>
+<li>Add a subheading <b>"📊 Attendance Statistics"</b> using the <b>subheader()</b> function of the Streamlit library.</li>
+<li>Use an if condition to check if <b>len(filtered_df) > 0</b>.</li>
+<li>If true:
+ <br>Display <b>Average attendance</b> using the <b>mean()</b> method on the <b>Attendance</b> column.
+ <br>Display <b>Highest attendance</b> using the <b>max()</b> method on the <b>Attendance</b> column.
+ <br>Display <b>Lowest attendance</b> using the <b>min()</b> method on the<b> Attendance</b> column.</li>
+<li>If false:
+ <br>Display <b>"No students match this filter."</b> using the <b>write()</b> function of the Streamlit library.</li>
+            </ul>
+        </p>
+       
+ <div style="text-align: left;">
+            <button class="button" id="showImageBtn">Sample Output</button>
+        </div>
+
+        <!-- Hidden Images -->
+
+        <img style="width: 60%;" src="1.gif" alt="Sample GIF" id="sampleImage1" class="hidden-image">
+      
+       
+
+      
+
+   
+
+    </div>
+
+    <script>
+        // Get the image and button elements
+
+        var image1 = document.getElementById("sampleImage1");
+
+        var button = document.getElementById("showImageBtn");
+
+        // When the user clicks the button, toggle the visibility of both images
+        button.onclick = function () {
+            if (image1.style.display === "none" || image1.style.display === "") {
+
+                image1.style.display = "block"; // Show the second image
+            } else {
+
+                image1.style.display = "none"; // Hide the first image
+                // Hide the second image
+            }
+        }
+    </script>
+
+</body>
+
+</html>
